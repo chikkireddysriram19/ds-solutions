@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DIA Smart Solutions — Smart Home + Marketplace</title>
+  <meta name="description" content="DIA Smart Solutions — smart home automation plus grocery & medication marketplace with tips." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#0f766e;--muted:#6b7280;--bg:#f8fafc}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0;background:var(--bg);color:#0f172a}
+    header{background:white;box-shadow:0 2px 8px rgba(15,23,42,0.06);position:sticky;top:0;z-index:10}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#2563eb);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;padding:48px 0;align-items:center}
+    .hero h1{font-size:28px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta{background:var(--accent);color:white;padding:12px 18px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .features{display:flex;gap:14px;margin-top:18px}
+    .card{background:white;border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+
+    /* Products */
+    .section{margin:36px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .product{background:white;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+    .product img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .product h4{margin:0;font-size:16px}
+    .price{font-weight:700;color:var(--accent)}
+    .muted{color:var(--muted);font-size:13px}
+    .buy{margin-top:auto;display:flex;gap:8px}
+    .btn{flex:1;padding:10px;border-radius:8px;border:0;cursor:pointer}
+    .btn-primary{background:var(--accent);color:white;font-weight:700}
+    .btn-ghost{background:transparent;border:1px solid #e6edf0}
+
+    /* tips */
+    .tips .tip{background:white;padding:14px;border-radius:10px;margin-bottom:10px}
+    details summary{cursor:pointer;font-weight:600}
+
+    /* Cart drawer */
+    .cart-btn{position:relative}
+    .badge{position:absolute;right:-8px;top:-8px;background:#ef4444;color:white;padding:4px 7px;border-radius:999px;font-size:12px}
+    .drawer{position:fixed;right:20px;top:80px;width:340px;background:white;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.18);padding:16px;display:none;flex-direction:column;max-height:70vh;overflow:auto}
+    .drawer.open{display:flex}
+
+    footer{padding:28px 0;color:var(--muted)}
+
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}.drawer{right:12px;left:12px;width:unset}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">DIA</div>
+        <div>
+          <div style="font-weight:700">DIA Smart Solutions</div>
+          <div style="font-size:12px;color:var(--muted)">Smart living • Marketplace • Helpful tips</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav>
+          <a href="#products">Products</a>
+          <a href="#tips">Tips</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="cta" onclick="scrollToSection('contact')">Book Demo</button>
+        <div style="width:12px"></div>
+        <div class="cart-btn">
+          <button class="btn btn-ghost" onclick="toggleCart()">Cart 🛒</button>
+          <div id="cart-count" class="badge" style="display:none">0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Make your home smarter and your shopping simpler.</h1>
+        <p>From smart automation to everyday supplies — DIA Smart Solutions helps you control devices, save energy and order household groceries and essential medications with ease.</p>
+        <div class="features">
+          <div class="card">
+            <strong>Control everything</strong>
+            <div class="muted">One app for lights, locks & more.</div>
+          </div>
+          <div class="card">
+            <strong>Order essentials</strong>
+            <div class="muted">Groceries & OTC medications delivered.</div>
+          </div>
+          <div class="card">
+            <strong>Helpful tips</strong>
+            <div class="muted">Energy-saving & well-being tips.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="text-align:center">
+        <img src="https://images.unsplash.com/photo-1582719478250-7b4a0f4f7ee4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="smart home" style="width:100%;height:260px;object-fit:cover;border-radius:8px;margin-bottom:12px">
+        <div style="font-weight:700">Smart home + marketplace</div>
+        <div class="muted">Manage devices and shop essentials in one place.</div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:12px">
+        <h2 style="margin:0">Products</h2>
+        <div class="muted">Browse groceries, OTC meds & add to cart</div>
+      </div>
+
+      <h3 style="margin-bottom:8px">Groceries</h3>
+      <div class="grid" id="groceries">
+        <!-- Grocery items -->
+        <div class="product">
+          <img src="https://via.placeholder.com/400x300?text=Rice" alt="Rice">
+          <h4>Basmati Rice — 5kg</h4>
+          <div class="muted">Premium long-grain</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">₹399</div>
+            <div class="buy"><button class="btn btn-primary" onclick="addToCart({id:'rice-5',name:'Basmati Rice - 5kg',price:399})">Add</button></div>
+          </div>
+        </div>
+
+        <div class="product">
+          <img src="https://via.placeholder.com/400x300?text=Milk" alt="Milk">
+          <h4>Organic Milk — 1L</h4>
+          <div class="muted">Fresh & pasteurized</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">₹69</div>
+            <div class="buy"><button class="btn btn-primary" onclick="addToCart({id:'milk-1',name:'Organic Milk - 1L',price:69})">Add</button></div>
+          </div>
+        </div>
+
+        <div class="product">
+          <img src="https://via.placeholder.com/400x300?text=Olive+Oil" alt="Olive Oil">
+          <h4>Extra Virgin Olive Oil — 500ml</h4>
+          <div class="muted">Cold-pressed</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">₹549</div>
+            <div class="buy"><button class="btn btn-primary" onclick="addToCart({id:'olive-500',name:'Olive Oil - 500ml',price:549})">Add</button></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:22px;margin-bottom:8px">Over-the-counter Medications</h3>
+      <div class="grid" id="meds">
+        <!-- Medication items -->
+        <div class="product">
+          <img src="https://via.placeholder.com/400x300?text=Paracetamol" alt="Paracetamol">
+          <h4>Paracetamol 500mg — 10 tabs</h4>
+          <div class="muted">For pain & fever (OTC)</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">₹49</div>
+            <div class="buy"><button class="btn btn-primary" onclick="addToCart({id:'para-10',name:'Paracetamol 500mg - 10 tabs',price:49})">Add</button></div>
+          </div>
+        </div>
+
+        <div class="product">
+          <img src="https://via.placeholder.com/400x300?text=Cough+Syrup" alt="Cough Syrup">
+          <h4>Cough Syrup — 100ml</h4>
+          <div class="muted">Non-drowsy formula</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">₹129</div>
+            <div class="buy"><button class="btn btn-primary" onclick="addToCart({id:'cough-100',name:'Cough Syrup - 100ml',price:129})">Add</button></div>
+          </div>
+        </div>
+
+        <div class="product">
+          <img src="https://via.placeholder.com/400x300?text=Multivitamin" alt="Multivitamin">
+          <h4>Multivitamin Gummies — 30 pcs</h4>
+          <div class="muted">Daily essential vitamins</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">₹349</div>
+            <div class="buy"><button class="btn btn-primary" onclick="addToCart({id:'multi-30',name:'Multivitamin Gummies - 30 pcs',price:349})">Add</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips" class="section tips">
+      <h2>Tips & Advice</h2>
+      <p class="muted">Quick, practical tips for energy savings, healthy living and product usage.</p>
+      <div style="margin-top:12px">
+        <div class="tip card">
+          <details>
+            <summary>Save energy with smart schedules</summary>
+            <div class="muted">Set lights and heating to auto-off when rooms are unused and adjust schedules around your daily routine to cut power bills.</div>
+          </details>
+        </div>
+        <div class="tip card">
+          <details>
+            <summary>Store medicines safely</summary>
+            <div class="muted">Keep medications in a cool, dry place and follow expiry dates. Ask a pharmacist if unsure about interactions.</div>
+          </details>
+        </div>
+        <div class="tip card">
+          <details>
+            <summary>Smart grocery planning</summary>
+            <div class="muted">Create a weekly list, buy staples in bulk, and use reminders in the app to reduce food waste.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart drawer -->
+    <div id="cart" class="drawer" aria-hidden="true">
+      <h3>Your Cart</h3>
+      <div id="cart-items" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+        <div class="muted">Total:</div>
+        <div id="cart-total" style="font-weight:800">₹0</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+        <button class="btn btn-ghost" onclick="clearCart()">Clear</button>
+      </div>
+    </div>
+
+    <section id="contact" class="section card">
+      <h2>Contact & Demo</h2>
+      <p class="muted">Interested in smart home setup or bulk orders? Book a free consultation.</p>
+      <form onsubmit="event.preventDefault(); alert('Thanks — we will contact you soon!');" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+        <input placeholder="Your name" required style="padding:10px;border-radius:8px;border:1px solid #e6edf0">
+        <input placeholder="Phone or email" required style="padding:10px;border-radius:8px;border:1px solid #e6edf0">
+        <input placeholder="City" style="padding:10px;border-radius:8px;border:1px solid #e6edf0">
+        <select style="padding:10px;border-radius:8px;border:1px solid #e6edf0">
+          <option>Interested in...</option>
+          <option>Smart Home Setup</option>
+          <option>Grocery Orders</option>
+          <option>Medication Orders</option>
+        </select>
+        <textarea placeholder="Message (optional)" style="grid-column:1/3;padding:10px;border-radius:8px;border:1px solid #e6edf0"></textarea>
+        <button class="cta" style="grid-column:1/3">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>DIA Smart Solutions © <span id="year"></span></div>
+      <div class="muted">Built with ❤️ — demo site</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple cart logic
+    const cart = {};
+    function addToCart(item){
+      if(cart[item.id]) cart[item.id].qty++;
+      else cart[item.id] = {...item, qty:1};
+      renderCart();
+    }
+    function renderCart(){
+      const el = document.getElementById('cart-items');
+      el.innerHTML = '';
+      let total = 0; let count = 0;
+      Object.values(cart).forEach(i=>{
+        total += i.price * i.qty; count += i.qty;
+        const row = document.createElement('div');
+        row.style.display='flex'; row.style.justifyContent='space-between'; row.style.alignItems='center';
+        row.innerHTML = `<div style=\"flex:1\">${i.name} <div class=\"muted\" style=\"font-size:12px\">₹${i.price} x ${i.qty}</div></div>
+          <div style=\"display:flex;gap:8px\"><button class=\"btn btn-ghost\" onclick=\"decrease('${i.id}')\">-</button><button class=\"btn btn-ghost\" onclick=\"increase('${i.id}')\">+</button></div>`;
+        el.appendChild(row);
+      });
+      document.getElementById('cart-total').innerText = `₹${total}`;
+      const bc = document.getElementById('cart-count');
+      if(count>0){bc.style.display='block'; bc.innerText = count;} else {bc.style.display='none'}
+    }
+    function increase(id){cart[id].qty++; renderCart();}
+    function decrease(id){cart[id].qty--; if(cart[id].qty<=0) delete cart[id]; renderCart();}
+    function clearCart(){for(const k in cart) delete cart[k]; renderCart();}
+    function checkout(){
+      if(Object.keys(cart).length===0){alert('Cart is empty'); return}
+      alert('Checkout demo — order placed (demo).'); clearCart(); toggleCart();
+    }
+    function toggleCart(){
+      const d = document.getElementById('cart'); d.classList.toggle('open');
+      d.setAttribute('aria-hidden', !d.classList.contains('open'));
+    }
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+    document.getElementById('year').innerText = new Date().getFullYear();
+  </script>
+</body>
+</html>
